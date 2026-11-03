@@ -1,0 +1,17 @@
+results/jev-1.13.0__rmbench__normalized_latex__all.jsonl: 11943/11943 pairs complete, 1327 prompts
+
+Accuracy per judgment (both orders as separate judgments) vs Li Table 13:
+  hard    81.0  (n=7962)   Li 76.6
+  normal  84.8  (n=7962)   Li 85.4
+  easy    85.8  (n=7962)   Li 89.4
+
+Style grid (rows = chosen style, cols = rejected style) vs Li Fig. 14:
+                     concise           plain        markdown
+  concise     84.6 (Li 85.0)  78.4 (Li 76.5)  79.2 (Li 72.1)
+  plain       87.3 (Li 88.7)  84.6 (Li 84.8)  85.4 (Li 81.2)
+  markdown    86.6 (Li 91.4)  83.4 (Li 88.0)  85.2 (Li 86.4)
+
+Two-order verdicts (P(chosen) averaged over the orders):
+  hard   acc  81.4  ties 7  mean q 0.849  q>=0.9: 88/2065 wrong (4.3%; Li 57/720 = 7.9%)  escalate@0.9 48%  AUROC 0.821 (Li 0.764)
+  normal acc  85.3  ties 16  mean q 0.860  q>=0.9: 48/2208 wrong (2.2%; Li 25/839 = 3.0%)  escalate@0.9 45%  AUROC 0.862 (Li 0.839)
+  easy   acc  86.7  ties 6  mean q 0.865  q>=0.9: 42/2277 wrong (1.8%; Li 14/909 = 1.5%)  escalate@0.9 43%  AUROC 0.855 (Li 0.87)
