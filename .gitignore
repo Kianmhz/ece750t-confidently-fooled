@@ -1,0 +1,10 @@
+# secrets
+.env
+# environment
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# public data, re-downloaded by scripts/download_data.sh (checksums in data/raw/SHA256SUMS)
+data/raw/*
+!data/raw/SHA256SUMS
