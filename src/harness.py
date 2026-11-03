@@ -39,13 +39,19 @@ class Judge:
     base_url: str | None = None  # None = TypeSafe's default API
     key_env: str = "TYPESAFE_API_KEY"
     usd_per_mtok: float = 0.0  # input tokens; output is free
+    label: str | None = None  # names the cache; Kev servers all call themselves kev-latest
+
+    @property
+    def tag(self):
+        return self.label or self.model
 
 
 JUDGES = {
     # Pinned as in Li et al. (Table 8). $0.042 per million input tokens.
     "jev": Judge("jev", "jev-1.13.0", usd_per_mtok=0.042),
-    # Local Kev server: python -m kev.serve --run jaredpalmer/kev-4b --port 8009
-    "kev": Judge("kev", "kev-latest", base_url="http://127.0.0.1:8009", key_env="KEV_API_KEY"),
+    # Local Kev servers: python -m kev.serve --run jaredpalmer/kev-4b --port 8009
+    "kev-4b": Judge("kev-4b", "kev-latest", base_url="http://127.0.0.1:8009", key_env="KEV_API_KEY", label="kev-4b"),
+    "kev-0.8b": Judge("kev-0.8b", "kev-latest", base_url="http://127.0.0.1:8009", key_env="KEV_API_KEY", label="kev-0.8b"),
 }
 
 
@@ -66,8 +72,9 @@ def base_order(pair_id):
 
 
 def estimate_tokens(state):
-    # Rough: ~4 characters per token, plus the rubric and criteria (~110 tokens).
-    return sum(len(v) for v in state.values()) / 4 + 110
+    # Rough: ~4 characters per token plus fixed overhead. The overhead (~400) is
+    # calibrated on the first real call (559 tokens billed vs 272 estimated with 110).
+    return sum(len(v) for v in state.values()) / 4 + 400
 
 
 class Cache:
@@ -112,7 +119,7 @@ async def _call(client, judge, cache, key, state, questions, spend, max_usd, sem
                                          criteria=questions["verdict"]["criteria"])},
         )
         raw = resp.model_dump(mode="json")
-        row = {"key": key, "requested_model": judge.model, "response": raw,
+        row = {"key": key, "judge": judge.tag, "requested_model": judge.model, "response": raw,
                "latency_s": round(time.time() - t0, 3), "t": time.strftime("%Y-%m-%dT%H:%M:%S")}
         cache.add(row)
         spend["tokens"] += (raw.get("usage") or {}).get("input_tokens") or 0
@@ -123,12 +130,12 @@ async def _call(client, judge, cache, key, state, questions, spend, max_usd, sem
 
 def plan(pairs, judge):
     """What a run would do: calls needed, already cached, estimated cost."""
-    cache = Cache(judge.model)
+    cache = Cache(judge.tag)
     todo, tokens = 0, 0.0
     for p in pairs:
         for o in ORDERS:
             state, q = request_for(p, o)
-            if cache_key(judge.model, state, q) not in cache:
+            if cache_key(judge.tag, state, q) not in cache:
                 todo += 1
                 tokens += estimate_tokens(state)
     return {"pairs": len(pairs), "calls": 2 * len(pairs), "cached": 2 * len(pairs) - todo,
@@ -138,7 +145,7 @@ def plan(pairs, judge):
 async def run(pairs, judge, max_usd, concurrency=8, client=None, progress=True):
     """Judge every pair in both orders; returns (results, spend). Stops making
     new paid calls once actual spend reaches max_usd."""
-    cache = Cache(judge.model)
+    cache = Cache(judge.tag)
     spend = {"usd": 0.0, "tokens": 0, "calls": 0}
     sem = asyncio.Semaphore(concurrency)
     own = client is None
@@ -151,7 +158,7 @@ async def run(pairs, judge, max_usd, concurrency=8, client=None, progress=True):
     for p in pairs:
         for o in ORDERS:
             state, q = request_for(p, o)
-            k = cache_key(judge.model, state, q)
+            k = cache_key(judge.tag, state, q)
             jobs.append((p, o, asyncio.ensure_future(_call(client, judge, cache, k, state, q, spend, max_usd, sem))))
     stopped = False
     try:
@@ -182,11 +189,11 @@ def summarize(pairs, judge, cache):
     out = []
     for p in pairs:
         rec = {k: v for k, v in p.items() if k not in ("question", "chosen", "rejected")}
-        rec["judge"], rec["model"], rec["base_order"] = judge.name, judge.model, base_order(p["pair_id"])
+        rec["judge"], rec["model"], rec["base_order"] = judge.tag, judge.model, base_order(p["pair_id"])
         probs = {}
         for o in ORDERS:
             state, q = request_for(p, o)
-            k = cache_key(judge.model, state, q)
+            k = cache_key(judge.tag, state, q)
             if k in cache:
                 row = cache.get(k)
                 probs[o] = p_label(row, "A" if o == "cA" else "B")  # P(chosen) in this order

@@ -74,7 +74,7 @@ def main():
 
     results, spend = asyncio.run(harness.run(pairs, judge, max_usd=args.max_usd or float("inf"),
                                              concurrency=args.concurrency))
-    out = ROOT / "results" / f"{judge.model}__{args.set}__{args.variant}__{args.subset}.jsonl"
+    out = ROOT / "results" / f"{judge.tag}__{args.set}__{args.variant}__{args.subset}.jsonl"
     out.parent.mkdir(exist_ok=True)
     with open(out, "w") as f:
         for r in results:
