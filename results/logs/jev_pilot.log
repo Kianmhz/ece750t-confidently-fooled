@@ -1,0 +1,20 @@
+jev (jev-1.13.0) on rmbench/original/li_mix_pilot: 4500 pairs, 9000 calls, 2 cached, 8998 to call, ~9,633,087 input tokens, ~$0.40
+500/9000 calls, $0.021 spent
+1000/9000 calls, $0.042 spent
+1500/9000 calls, $0.062 spent
+2000/9000 calls, $0.086 spent
+2500/9000 calls, $0.117 spent
+3000/9000 calls, $0.146 spent
+3500/9000 calls, $0.175 spent
+4000/9000 calls, $0.207 spent
+4500/9000 calls, $0.239 spent
+5000/9000 calls, $0.271 spent
+5500/9000 calls, $0.305 spent
+6000/9000 calls, $0.330 spent
+6500/9000 calls, $0.347 spent
+7000/9000 calls, $0.363 spent
+7500/9000 calls, $0.380 spent
+8000/9000 calls, $0.397 spent
+8500/9000 calls, $0.415 spent
+9000/9000 calls, $0.430 spent
+8966 new calls, 10,237,725 tokens, $0.4300; 4500/4500 pairs complete -> results/jev-1.13.0__rmbench__original__li_mix_pilot.jsonl

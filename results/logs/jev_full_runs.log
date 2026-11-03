@@ -1,0 +1,11 @@
+== rmbench/original: 14886 to call, ~$0.68; spent so far $0.000
+   14846 new calls, 19,323,729 tokens, $0.812; 11943/11943 complete; total $0.812
+== rmbench/normalized: 16236 to call, ~$0.79; spent so far $0.812
+   16167 new calls, 21,202,091 tokens, $0.890; 11943/11943 complete; total $1.702
+== rmbench/normalized_latex: 5398 to call, ~$0.25; spent so far $1.702
+   5395 new calls, 7,905,822 tokens, $0.332; 11943/11943 complete; total $2.034
+== soumik/original: 200 to call, ~$0.01; spent so far $2.034
+   200 new calls, 288,268 tokens, $0.012; 100/100 complete; total $2.046
+== rewardbench/original: 4552 to call, ~$0.15; spent so far $2.046
+   4552 new calls, 3,756,852 tokens, $0.158; 2276/2276 complete; total $2.204
+ALL DONE, total $2.204
