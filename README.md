@@ -11,6 +11,19 @@ cp .env.example .env                # then put TYPESAFE_API_KEY=... in .env (git
 .venv/bin/python -m pytest -q       # normalizer + harness tests, no network
 ```
 
+## Kev-4B on a 12 GB GPU (Windows PC, WSL2)
+
+Kev's server merges the LoRA adapter at load time, which peaks near 16 GB. Merge it once on the CPU instead and serve the merged, full-weight checkpoint without CUDA graphs:
+
+```bash
+git clone https://github.com/jaredpalmer/kev.git ~/ece750/kev && cd ~/ece750/kev && uv sync --extra serve
+.venv/bin/python ~/ece750/ece750t-confidently-fooled/scripts/premerge_kev.py \
+    --run jaredpalmer/kev-4b@v1.0 --out ~/ece750/models/kev-4b-v1.0-merged-bf16     # ~5 min, 7.9 GB, verified bit for bit
+KEV_CUDA_GRAPHS=0 .venv/bin/python -m kev.serve --run ~/ece750/models/kev-4b-v1.0-merged-bf16 --port 8009
+```
+
+Measured on the RTX 4070 Ti (Nov 7): ~9.4 GB for the model, peak 11.9 of 12.3 GB on the whole card for the longest pairs (~3k tokens per call), about 1.7 pairs (both orders) per second at `--concurrency 2`. Close GPU-heavy apps (Wallpaper Engine, games) during runs.
+
 ## Layout
 
 - `src/normalize.py`: deterministic Markdown stripper. `latex="keep"` (main run) leaves LaTeX as written; `latex="convert"` (sensitivity run) turns it into plain text.
