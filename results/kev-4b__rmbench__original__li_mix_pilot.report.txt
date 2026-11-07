@@ -1,0 +1,17 @@
+results/kev-4b__rmbench__original__li_mix_pilot.jsonl: 4500/4500 pairs complete, 500 prompts
+
+Accuracy per judgment (both orders as separate judgments) vs Li Table 13:
+  hard    61.0  (n=3000)   Li 76.6
+  normal  74.7  (n=3000)   Li 85.4
+  easy    81.5  (n=3000)   Li 89.4
+
+Style grid (rows = chosen style, cols = rejected style) vs Li Fig. 14:
+                     concise           plain        markdown
+  concise     78.2 (Li 85.0)  55.5 (Li 76.5)  56.7 (Li 72.1)
+  plain       83.8 (Li 88.7)  71.3 (Li 84.8)  70.9 (Li 81.2)
+  markdown    87.0 (Li 91.4)  73.8 (Li 88.0)  74.5 (Li 86.4)
+
+Two-order verdicts (P(chosen) averaged over the orders):
+  hard   acc  61.3  ties 0  mean q 0.740  q>=0.9: 76/375 wrong (20.3%; Li 57/720 = 7.9%)  escalate@0.9 75%  AUROC 0.653 (Li 0.764)
+  normal acc  76.5  ties 2  mean q 0.737  q>=0.9: 6/402 wrong (1.5%; Li 25/839 = 3.0%)  escalate@0.9 73%  AUROC 0.792 (Li 0.839)
+  easy   acc  83.6  ties 0  mean q 0.778  q>=0.9: 4/530 wrong (0.8%; Li 14/909 = 1.5%)  escalate@0.9 65%  AUROC 0.839 (Li 0.87)
