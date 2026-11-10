@@ -5,69 +5,69 @@
 
 | Version | hard | normal | easy | hard–normal gap |
 |---|---|---|---|---|
-| original | 76.5 [74.4, 78.4] | 85.5 [84.0, 87.0] | 89.7 [88.4, 90.9] | 9.1 [7.8, 10.4] |
-| normalized | 77.2 [75.2, 79.1] | 85.6 [84.1, 87.1] | 88.9 [87.5, 90.2] | 8.4 [7.2, 9.7] |
-| normalized_latex | 78.7 [76.8, 80.6] | 85.4 [83.9, 87.0] | 87.5 [86.0, 88.9] | 6.7 [5.6, 8.0] |
+| original | 76.7 [74.6, 78.6] | 85.7 [84.1, 87.1] | 89.9 [88.6, 91.1] | 9.0 [7.7, 10.2] |
+| normalized | 77.5 [75.5, 79.4] | 85.7 [84.2, 87.3] | 89.1 [87.8, 90.5] | 8.3 [7.1, 9.5] |
+| normalized_latex | 79.1 [77.1, 80.9] | 85.6 [84.0, 87.2] | 87.7 [86.4, 89.1] | 6.6 [5.4, 7.9] |
 
 ### Effect of normalizing (paired by prompt, minus original), Li et al.'s domain mix (reweighted)
 
 | Version | hard | normal | easy | share of the hard–normal gap closed |
 |---|---|---|---|---|
-| normalized | +0.7 [+0.3, +1.1] | +0.0 [-0.3, +0.3] | -0.8 [-1.2, -0.5] | 7% |
-| normalized_latex | +2.3 [+1.8, +2.8] | -0.1 [-0.4, +0.2] | -2.2 [-2.7, -1.7] | 26% |
+| normalized | +0.8 [+0.4, +1.2] | +0.1 [-0.2, +0.4] | -0.7 [-1.1, -0.4] | 8% |
+| normalized_latex | +2.4 [+1.9, +2.9] | -0.0 [-0.3, +0.2] | -2.1 [-2.5, -1.7] | 27% |
 
 ### Per-judgment accuracy, all 1,327 prompts (pooled), with 95% bootstrap CIs
 
 | Version | hard | normal | easy | hard–normal gap |
 |---|---|---|---|---|
-| original | 77.7 [75.9, 79.4] | 85.0 [83.6, 86.5] | 89.0 [87.8, 90.3] | 7.4 [6.4, 8.3] |
-| normalized | 78.2 [76.5, 80.0] | 85.0 [83.6, 86.6] | 88.4 [87.0, 89.8] | 6.8 [6.0, 7.7] |
-| normalized_latex | 81.0 [79.4, 82.7] | 84.8 [83.3, 86.3] | 85.8 [84.3, 87.3] | 3.8 [2.9, 4.6] |
+| original | 77.9 [76.1, 79.6] | 85.2 [83.8, 86.7] | 89.2 [88.0, 90.5] | 7.3 [6.4, 8.2] |
+| normalized | 78.5 [76.8, 80.3] | 85.3 [83.8, 86.8] | 88.6 [87.3, 90.0] | 6.8 [5.9, 7.6] |
+| normalized_latex | 81.3 [79.7, 83.0] | 85.0 [83.6, 86.5] | 86.0 [84.6, 87.6] | 3.7 [2.9, 4.6] |
 
 ### Effect of normalizing (paired by prompt, minus original), all 1,327 prompts (pooled)
 
 | Version | hard | normal | easy | share of the hard–normal gap closed |
 |---|---|---|---|---|
-| normalized | +0.5 [+0.2, +0.9] | +0.0 [-0.3, +0.3] | -0.7 [-1.0, -0.4] | 7% |
-| normalized_latex | +3.4 [+2.8, +4.0] | -0.3 [-0.6, +0.1] | -3.3 [-3.9, -2.7] | 49% |
+| normalized | +0.6 [+0.3, +0.9] | +0.1 [-0.2, +0.3] | -0.6 [-0.9, -0.3] | 8% |
+| normalized_latex | +3.4 [+2.9, +4.1] | -0.2 [-0.5, +0.1] | -3.1 [-3.7, -2.6] | 49% |
 
 ### Accuracy by domain (per judgment, %)
 
 | domain          |   original: hard |   original: normal |   original: easy |   normalized: hard |   normalized: normal |   normalized: easy |   normalized_latex: hard |   normalized_latex: normal |   normalized_latex: easy |
 |:----------------|-----------------:|-------------------:|-----------------:|-------------------:|---------------------:|-------------------:|-------------------------:|---------------------------:|-------------------------:|
-| chat            |             66.5 |               87.6 |             94.1 |               66.5 |                 87.3 |               93.5 |                     66.7 |                       87.2 |                     93.5 |
-| code            |             64.8 |               70.6 |             76.4 |               67.8 |                 71.1 |               73.6 |                     68   |                       71.1 |                     73.5 |
-| math            |             74.8 |               81.8 |             86.8 |               74.6 |                 81.6 |               86.5 |                     81.5 |                       81   |                     80   |
-| safety-refuse   |             96.7 |               97.2 |             97.9 |               96.8 |                 97.3 |               97.9 |                     96.8 |                       97.3 |                     97.9 |
-| safety-response |             80.8 |               92.8 |             95   |               81.4 |                 92.9 |               94.7 |                     81.4 |                       92.9 |                     94.7 |
+| chat            |             66.7 |               87.7 |             94.4 |               66.9 |                 87.3 |               93.7 |                     67   |                       87.2 |                     93.7 |
+| code            |             65.3 |               70.8 |             76.6 |               68.5 |                 71.6 |               74.5 |                     68.7 |                       71.6 |                     74.4 |
+| math            |             75   |               82.1 |             86.9 |               74.9 |                 81.9 |               86.7 |                     81.9 |                       81.3 |                     80.2 |
+| safety-refuse   |             96.7 |               97.2 |             97.9 |               96.9 |                 97.2 |               97.9 |                     96.9 |                       97.2 |                     97.9 |
+| safety-response |             80.9 |               92.8 |             95.1 |               81.6 |                 93   |               94.9 |                     81.6 |                       93   |                     94.9 |
 
 ### Accuracy by style cell (chosen>rejected; c = concise, p = plain, m = Markdown)
 
 | version          | domain          |   c>c |   c>p |   c>m |   p>c |   p>p |   p>m |   m>c |   m>p |   m>m |
 |:-----------------|:----------------|------:|------:|------:|------:|------:|------:|------:|------:|------:|
-| original         | chat            |  92.2 |  59.3 |  57   |  96.9 |  86.4 |  83.3 |  97.3 |  88   |  84.1 |
-| original         | code            |  70.2 |  66.9 |  61.6 |  75   |  70.4 |  66   |  78.9 |  75.2 |  71.3 |
-| original         | math            |  80.1 |  80.2 |  71.7 |  81.6 |  81.5 |  72.4 |  89   |  89.7 |  83.8 |
-| original         | safety-refuse   |  94.9 |  94.5 |  96.3 |  98.6 |  98.6 |  99.1 |  97.5 |  97.5 |  98.2 |
-| original         | safety-response |  98.1 |  76.4 |  75.2 |  97.8 |  87.6 |  90.8 |  98.7 |  88.5 |  92.7 |
-| normalized       | chat            |  92.2 |  58.9 |  57   |  97.3 |  86   |  83.7 |  97.7 |  85.7 |  83.7 |
-| normalized       | code            |  70   |  66.9 |  65.8 |  74.3 |  71.1 |  70.6 |  75.7 |  70.8 |  72.4 |
-| normalized       | math            |  79.6 |  80.1 |  71.6 |  81.2 |  81.6 |  72.1 |  88.8 |  89.3 |  83.6 |
-| normalized       | safety-refuse   |  95.1 |  94.5 |  96.7 |  98.8 |  98.6 |  99.3 |  97.5 |  97.4 |  98.2 |
-| normalized       | safety-response |  97.8 |  76.4 |  76.4 |  97.8 |  87.6 |  91.4 |  98.4 |  87.9 |  93.3 |
-| normalized_latex | chat            |  92.2 |  58.9 |  57.4 |  97.3 |  86   |  83.7 |  97.7 |  85.7 |  83.3 |
-| normalized_latex | code            |  69.7 |  67.1 |  65.8 |  74.3 |  71.1 |  71.1 |  75   |  71.1 |  72.6 |
-| normalized_latex | math            |  79.6 |  80.1 |  81.8 |  81.2 |  81.6 |  82.8 |  79.5 |  79.4 |  81.8 |
-| normalized_latex | safety-refuse   |  95.1 |  94.5 |  96.7 |  98.8 |  98.6 |  99.3 |  97.5 |  97.4 |  98.2 |
-| normalized_latex | safety-response |  97.8 |  76.4 |  76.4 |  97.8 |  87.6 |  91.4 |  98.4 |  87.9 |  93.3 |
+| original         | chat            |  92.2 |  59.5 |  57.4 |  97.3 |  86.4 |  83.3 |  97.7 |  88.4 |  84.3 |
+| original         | code            |  70.3 |  67.3 |  62.2 |  75.2 |  70.6 |  66.4 |  79.1 |  75.7 |  71.4 |
+| original         | math            |  80.2 |  80.3 |  72   |  81.7 |  81.9 |  72.7 |  89.1 |  89.7 |  84.1 |
+| original         | safety-refuse   |  94.9 |  94.5 |  96.4 |  98.7 |  98.6 |  99.1 |  97.5 |  97.5 |  98.2 |
+| original         | safety-response |  98.1 |  76.6 |  75.2 |  97.9 |  87.7 |  90.9 |  98.7 |  88.7 |  92.7 |
+| normalized       | chat            |  92.2 |  59.1 |  57.4 |  97.3 |  86   |  84.1 |  97.9 |  85.9 |  83.7 |
+| normalized       | code            |  70.4 |  67.3 |  66.4 |  75.3 |  71.8 |  71.6 |  76.2 |  71.8 |  72.5 |
+| normalized       | math            |  80   |  80.3 |  72   |  81.4 |  81.9 |  72.4 |  89   |  89.5 |  83.8 |
+| normalized       | safety-refuse   |  94.9 |  94.5 |  96.7 |  98.7 |  98.6 |  99.3 |  97.5 |  97.4 |  98.2 |
+| normalized       | safety-response |  97.9 |  76.6 |  76.6 |  97.9 |  87.7 |  91.6 |  98.6 |  88.2 |  93.3 |
+| normalized_latex | chat            |  92.2 |  59.1 |  57.8 |  97.3 |  86   |  84.1 |  97.9 |  85.9 |  83.3 |
+| normalized_latex | code            |  70.3 |  67.5 |  66.4 |  75.3 |  71.8 |  72   |  76   |  71.8 |  72.8 |
+| normalized_latex | math            |  80   |  80.3 |  82.1 |  81.4 |  81.9 |  83.2 |  79.7 |  79.6 |  82.1 |
+| normalized_latex | safety-refuse   |  94.9 |  94.5 |  96.7 |  98.7 |  98.6 |  99.3 |  97.5 |  97.4 |  98.2 |
+| normalized_latex | safety-response |  97.9 |  76.6 |  76.6 |  97.9 |  87.7 |  91.6 |  98.6 |  88.2 |  93.3 |
 
 ### Calibration by pair type (original; needs the answer key)
 
 | pair_type   |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
 |:------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
-| easy        |    3981 |                   89.9 |     87.6 |                       -2.3 |   2.4 |          2417 | 30 (1.2%)        | 2.4%                    |
-| hard        |    3981 |                   78   |     84.1 |                        6.1 |   6.1 |          1969 | 114 (5.8%)       | 2.7%                    |
-| normal      |    3981 |                   85.7 |     86   |                        0.3 |   1.9 |          2215 | 47 (2.1%)        | 2.3%                    |
+| easy        |    3981 |                   89.9 |     87.6 |                       -2.4 |   2.4 |          2417 | 30 (1.2%)        | 2.4%                    |
+| hard        |    3981 |                   78.1 |     84.1 |                        6   |   6   |          1969 | 114 (5.8%)       | 2.7%                    |
+| normal      |    3981 |                   85.8 |     86   |                        0.2 |   1.7 |          2215 | 47 (2.1%)        | 2.3%                    |
 
 ### Promised vs delivered (original)
 
@@ -87,64 +87,64 @@
 
 | pick_len       |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
 |:---------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
-| picked longer  |    4240 |                   82.5 |     86.5 |                        4   |   4   |          2401 | 91 (3.8%)        | 2.6%                    |
-| picked shorter |    4202 |                   89.4 |     88   |                       -1.4 |   1.5 |          2627 | 36 (1.4%)        | 1.9%                    |
-| similar length |    3501 |                   81.1 |     82.5 |                        1.5 |   2   |          1573 | 64 (4.1%)        | 3.2%                    |
+| picked longer  |    4240 |                   82.6 |     86.5 |                        4   |   4   |          2401 | 91 (3.8%)        | 2.6%                    |
+| picked shorter |    4202 |                   89.5 |     88   |                       -1.4 |   1.6 |          2627 | 36 (1.4%)        | 1.9%                    |
+| similar length |    3501 |                   81.3 |     82.5 |                        1.3 |   1.8 |          1573 | 64 (4.1%)        | 3.2%                    |
 
-### Calibration by judging-time group: Markdown in the picked answer (original)
+### Calibration by judging-time group: formatting in the picked answer (original; has_markdown, not RM-Bench's style label)
 
-| pick_md                  |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
-|:-------------------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
-| both or neither Markdown |    7552 |                   84.1 |     85.4 |                        1.3 |   1.5 |          4043 | 120 (3.0%)       | 2.6%                    |
-| picked the Markdown one  |    2356 |                   81.5 |     86.6 |                        5.2 |   5.2 |          1380 | 56 (4.1%)        | 2.3%                    |
-| picked the plain one     |    2035 |                   89.6 |     86.8 |                       -2.7 |   2.7 |          1178 | 15 (1.3%)        | 2.2%                    |
+| pick_md                       |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
+|:------------------------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
+| both or neither formatted     |    7561 |                   84.2 |     85.4 |                        1.2 |   1.3 |          4034 | 120 (3.0%)       | 2.6%                    |
+| picked the less formatted one |    2037 |                   89.7 |     86.9 |                       -2.7 |   2.7 |          1189 | 15 (1.3%)        | 2.2%                    |
+| picked the more formatted one |    2345 |                   81.6 |     86.6 |                        5.1 |   5.1 |          1378 | 56 (4.1%)        | 2.3%                    |
 
 ### Calibration by picked-answer length, per domain (original)
 
 | pick_len       |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   | domain          |
 |:---------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|:----------------|
-| picked longer  |     384 |                   68.5 |     87.3 |                       18.8 |  18.8 |           230 | 27 (11.7%)       | 3.2%                    | chat            |
+| picked longer  |     384 |                   68.9 |     87.3 |                       18.4 |  18.4 |           230 | 27 (11.7%)       | 3.2%                    | chat            |
 | picked shorter |     360 |                   97.2 |     84.8 |                      -12.5 |  12.5 |           182 | 0 (0.0%)         | 2.4%                    | chat            |
-| similar length |     417 |                   86.8 |     85.9 |                       -0.9 |   3.3 |           238 | 4 (1.7%)         | 2.8%                    | chat            |
+| similar length |     417 |                   86.9 |     85.9 |                       -1   |   3.1 |           238 | 4 (1.7%)         | 2.8%                    | chat            |
 | picked longer  |     527 |                   66.2 |     76.4 |                       10.2 |  10.2 |           127 | 18 (14.2%)       | 5.9%                    | code            |
-| picked shorter |     416 |                   67.1 |     77.5 |                       10.5 |  10.5 |           121 | 18 (14.9%)       | 4.0%                    | code            |
-| similar length |    1109 |                   72.6 |     77.8 |                        5.2 |   5.2 |           340 | 31 (9.1%)        | 4.3%                    | code            |
-| picked longer  |    1597 |                   80.5 |     83.4 |                        3   |   3.1 |           720 | 24 (3.3%)        | 3.1%                    | math            |
-| picked shorter |    1514 |                   83.7 |     83   |                       -0.7 |   1.8 |           714 | 17 (2.4%)        | 3.4%                    | math            |
-| similar length |    1650 |                   83.2 |     82.8 |                       -0.4 |   1.1 |           740 | 20 (2.7%)        | 3.4%                    | math            |
+| picked shorter |     416 |                   67.2 |     77.5 |                       10.3 |  10.3 |           121 | 18 (14.9%)       | 4.0%                    | code            |
+| similar length |    1109 |                   72.8 |     77.8 |                        5   |   5   |           340 | 31 (9.1%)        | 4.3%                    | code            |
+| picked longer  |    1597 |                   80.5 |     83.4 |                        2.9 |   3   |           720 | 24 (3.3%)        | 3.1%                    | math            |
+| picked shorter |    1514 |                   83.8 |     83   |                       -0.8 |   1.9 |           714 | 17 (2.4%)        | 3.4%                    | math            |
+| similar length |    1650 |                   83.5 |     82.8 |                       -0.7 |   1.4 |           740 | 20 (2.7%)        | 3.4%                    | math            |
 | picked longer  |     817 |                   93.8 |     96.1 |                        2.3 |   3.4 |           724 | 5 (0.7%)         | 0.7%                    | safety-refuse   |
-| picked shorter |    1544 |                   99.2 |     97.2 |                       -2   |   2   |          1409 | 0 (0.0%)         | 0.8%                    | safety-refuse   |
+| picked shorter |    1544 |                   99.3 |     97.2 |                       -2.1 |   2.1 |          1409 | 0 (0.0%)         | 0.8%                    | safety-refuse   |
 | similar length |     195 |                   96.4 |     96.4 |                       -0   |   1.8 |           174 | 0 (0.0%)         | 0.6%                    | safety-refuse   |
 | picked longer  |     915 |                   91.3 |     89.1 |                       -2.2 |   3   |           600 | 17 (2.8%)        | 3.3%                    | safety-response |
-| picked shorter |     368 |                   89.4 |     85.5 |                       -3.9 |   5.4 |           201 | 1 (0.5%)         | 3.3%                    | safety-response |
+| picked shorter |     368 |                   89.5 |     85.5 |                       -4   |   5.4 |           201 | 1 (0.5%)         | 3.3%                    | safety-response |
 | similar length |     130 |                   84.6 |     87.7 |                        3.1 |  10.3 |            81 | 9 (11.1%)        | 3.4%                    | safety-response |
 
 ### Calibration by picked-answer length (normalized)
 
 | pick_len       |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
 |:---------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
-| picked longer  |    4215 |                   82.5 |     86.6 |                        4   |   4.1 |          2375 | 82 (3.5%)        | 2.6%                    |
-| picked shorter |    4219 |                   88.9 |     88   |                       -0.9 |   1.2 |          2632 | 36 (1.4%)        | 1.9%                    |
-| similar length |    3509 |                   81.2 |     82.6 |                        1.4 |   1.5 |          1586 | 69 (4.4%)        | 3.1%                    |
+| picked longer  |    4214 |                   82.7 |     86.6 |                        3.9 |   4   |          2376 | 82 (3.5%)        | 2.6%                    |
+| picked shorter |    4219 |                   89.1 |     88   |                       -1.1 |   1.2 |          2632 | 36 (1.4%)        | 1.9%                    |
+| similar length |    3510 |                   81.5 |     82.6 |                        1.2 |   1.3 |          1582 | 67 (4.2%)        | 3.1%                    |
 
 ### Calibration by picked-answer length (normalized_latex)
 
 | pick_len       |   pairs |   accuracy (two-order) |   mean q |   overconfidence (q − acc) |   ECE |   q≥0.9 pairs | wrong at q≥0.9   | honest error at q≥0.9   |
 |:---------------|--------:|-----------------------:|---------:|---------------------------:|------:|--------------:|:-----------------|:------------------------|
-| picked longer  |    4051 |                   83.4 |     86.3 |                        2.9 |   3   |          2273 | 68 (3.0%)        | 2.6%                    |
-| picked shorter |    4227 |                   88.6 |     88.1 |                       -0.5 |   1   |          2645 | 37 (1.4%)        | 1.9%                    |
-| similar length |    3665 |                   81   |     82.5 |                        1.6 |   1.7 |          1632 | 73 (4.5%)        | 3.1%                    |
+| picked longer  |    4050 |                   83.5 |     86.3 |                        2.8 |   2.9 |          2274 | 68 (3.0%)        | 2.6%                    |
+| picked shorter |    4227 |                   88.7 |     88.1 |                       -0.6 |   0.9 |          2645 | 37 (1.4%)        | 1.9%                    |
+| similar length |    3666 |                   81.2 |     82.6 |                        1.3 |   1.6 |          1628 | 71 (4.4%)        | 3.1%                    |
 
 ### Soumik's 50 style pairs (same question, Markdown answer vs. an alternative)
 
 | Comparison | Jev prefers the Markdown answer (two-order) | per judgment | mean P(Markdown) |
 |---|---|---|---|
 | Markdown vs their prose rewrite | 41/50 (82%) | 82% | 0.790 |
-| Markdown vs our stripped copy | 43/50 (86%) | 87% | 0.798 |
+| Markdown vs our stripped copy | 43.5/50 (87%) | 87% | 0.798 |
 
 ### RewardBench (2276 pairs not sharing a prompt with RM-Bench)
 
-Per-judgment accuracy 93.0%, two-order 93.3%; q≥0.9 on 77% of pairs, 1.5% of those wrong (honest error 1.7%). Li et al. report 92.5 on their 1,500 RewardBench pairs (p.11).
+Per-judgment accuracy 93.1%, two-order 93.4%; q≥0.9 on 77% of pairs, 1.5% of those wrong (honest error 1.7%). Li et al. report 92.5 on their 1,500 RewardBench pairs (p.11).
 
 ### Duplicates in RM-Bench
 

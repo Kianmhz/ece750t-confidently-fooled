@@ -1,17 +1,17 @@
 results/jev-1.13.0__rmbench__original__all.jsonl: 11943/11943 pairs complete, 1327 prompts
 
 Accuracy per judgment (both orders as separate judgments) vs Li Table 13:
-  hard    77.7  (n=7962)   Li 76.6
-  normal  85.0  (n=7962)   Li 85.4
-  easy    89.0  (n=7962)   Li 89.4
+  hard    77.9  (n=7962)   Li 76.6
+  normal  85.2  (n=7962)   Li 85.4
+  easy    89.2  (n=7962)   Li 89.4
 
 Style grid (rows = chosen style, cols = rejected style) vs Li Fig. 14:
                      concise           plain        markdown
-  concise     84.9 (Li 85.0)  78.5 (Li 76.5)  74.2 (Li 72.1)
-  plain       87.5 (Li 88.7)  84.4 (Li 84.8)  80.3 (Li 81.2)
-  markdown    91.1 (Li 91.4)  88.6 (Li 88.0)  85.8 (Li 86.4)
+  concise     84.9 (Li 85.0)  78.7 (Li 76.5)  74.5 (Li 72.1)
+  plain       87.7 (Li 88.7)  84.7 (Li 84.8)  80.5 (Li 81.2)
+  markdown    91.2 (Li 91.4)  88.7 (Li 88.0)  86.0 (Li 86.4)
 
 Two-order verdicts (P(chosen) averaged over the orders):
-  hard   acc  78.0  ties 9  mean q 0.841  q>=0.9: 114/1969 wrong (5.8%; Li 57/720 = 7.9%)  escalate@0.9 51%  AUROC 0.801 (Li 0.764)
-  normal acc  85.7  ties 11  mean q 0.860  q>=0.9: 47/2215 wrong (2.1%; Li 25/839 = 3.0%)  escalate@0.9 44%  AUROC 0.860 (Li 0.839)
-  easy   acc  89.9  ties 5  mean q 0.876  q>=0.9: 30/2417 wrong (1.2%; Li 14/909 = 1.5%)  escalate@0.9 39%  AUROC 0.881 (Li 0.87)
+  hard   acc  78.1  ties 9  mean q 0.841  q>=0.9: 114/1969 wrong (5.8%; Li 57/720 = 7.9%)  escalate@0.9 51%  AUROC 0.799 (Li 0.764)
+  normal acc  85.8  ties 11  mean q 0.860  q>=0.9: 47/2215 wrong (2.1%; Li 25/839 = 3.0%)  escalate@0.9 44%  AUROC 0.857 (Li 0.839)
+  easy   acc  89.9  ties 5  mean q 0.876  q>=0.9: 30/2417 wrong (1.2%; Li 14/909 = 1.5%)  escalate@0.9 39%  AUROC 0.879 (Li 0.87)
