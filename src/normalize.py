@@ -35,11 +35,13 @@ TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)[^)]*\)")
-BOLD_STAR = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", re.S)
+# Not after a word character or ")": keeps 10**(n-1) and F**k in unfenced text (Nov 10 fix).
+BOLD_STAR = re.compile(r"(?<![\w)\]])\*\*(?=\S)(.+?)(?<=\S)\*\*(?![\w(])", re.S)
 BOLD_UNDER = re.compile(r"(?<!\w)__(?=[^\s_])(.+?)(?<=[^\s_])__(?!\w)", re.S)  # leaves ____ blanks alone; __init__ kept below
 STRIKE = re.compile(r"~~(?=\S)(.+?)(?<=\S)~~", re.S)
 ITALIC_STAR = re.compile(r"(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])")
-ITALIC_UNDER = re.compile(r"(?<![\w\\])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)")
+# Opening _ only at line start or after a space or bracket: keeps '_' and sum_(k=0) in unfenced text (Nov 10 fix).
+ITALIC_UNDER = re.compile(r"(?<![^\s(\[])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)")
 
 _latex = LatexNodes2Text(math_mode="text", strict_latex_spaces=True)
 
@@ -116,6 +118,10 @@ def normalize(text, latex="keep"):
             chunk = _protect(chunk, MATH, store, mark="\x01")
         lines += [(False, l) for l in chunk.split("\n")]
 
+    # Pipes make a table only if the answer has a separator line such as |---|---|;
+    # otherwise |x| + |y| is plain-text math and stays as written (Nov 10 fix).
+    has_table = any(TABLE_SEP.match(l) for is_code, l in lines if not is_code)
+
     out, prev = [], ""
     for is_code, line in lines:
         if is_code:
@@ -129,7 +135,7 @@ def normalize(text, latex="keep"):
         m = HEADER.match(line)
         if m:
             line = m.group(2)
-        if TABLE_ROW.match(line):
+        if has_table and TABLE_ROW.match(line):
             line = _table_cells(line)
         line = NUMBERED.sub("", line)
         line = BULLET.sub("", line)

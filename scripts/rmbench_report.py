@@ -50,7 +50,8 @@ def main(path):
     grid = defaultdict(list)
     for r in done:
         for o in ("cA", "cB"):
-            ok = r[f"p_chosen_{o}"] > 0.5  # exact 0.5 counts as wrong
+            p = r[f"p_chosen_{o}"]
+            ok = 1.0 if p > 0.5 else 0.5 if p == 0.5 else 0.0  # exact tie: half credit (Li et al. p.15, p.42)
             judg[r["pair_type"]].append(ok)
             grid[(r["chosen_style"], r["rejected_style"])].append(ok)
 
@@ -71,12 +72,13 @@ def main(path):
     print("\nTwo-order verdicts (P(chosen) averaged over the orders):")
     for t in ("hard", "normal", "easy"):
         rs = [r for r in done if r["pair_type"] == t]
-        acc = sum(bool(r["correct"]) for r in rs) / len(rs)
+        acc = sum(0.5 if r["correct"] is None else float(r["correct"]) for r in rs) / len(rs)  # ties: half credit
         ties = sum(r["correct"] is None for r in rs)
         conf = [r for r in rs if r["q"] >= 0.9]
         wrong = sum(not r["correct"] for r in conf)
         mean_q = sum(r["q"] for r in rs) / len(rs)
-        a = auroc([r["q"] for r in rs], [bool(r["correct"]) for r in rs])
+        dec = [r for r in rs if r["correct"] is not None]  # a tie is neither right nor wrong
+        a = auroc([r["q"] for r in dec], [r["correct"] for r in dec])
         le, ln = LI["conf_err"][t]
         print(f"  {t:6s} acc {100 * acc:5.1f}  ties {ties}  mean q {mean_q:.3f}  "
               f"q>=0.9: {wrong}/{len(conf)} wrong ({100 * wrong / max(1, len(conf)):.1f}%; Li {le}/{ln} = {100 * le / ln:.1f}%)  "

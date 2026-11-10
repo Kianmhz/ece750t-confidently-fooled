@@ -3,8 +3,9 @@
 Writes tables to results/diagnosis/ and figures to results/figures/.
 Accuracy is per judgment (each order counted separately, as in Li et al.
 Table 13) unless marked two-order; confidence q is always two-order
-(P(chosen) averaged over the orders, Li et al. Eq. 1). Two-order ties
-(P = 0.5) count as wrong. Bootstrap CIs resample prompts within domain.
+(P(chosen) averaged over the orders, Li et al. Eq. 1). An exact tie
+(P = 0.5, in one order or in the average) gets half credit, as in Li et al.
+(p.15, p.42). Bootstrap CIs resample prompts within domain.
 
     python scripts/diagnose_jev.py
 """
@@ -38,10 +39,17 @@ B = 2000
 rng = np.random.default_rng(750)
 
 
+def credit(p):
+    """1 if the correct answer is preferred, 0 if not, 1/2 for an exact tie."""
+    p = np.asarray(p, dtype=float)
+    return np.where(p > 0.5, 1.0, np.where(p == 0.5, 0.5, 0.0))
+
+
 def load(variant, source="rmbench"):
     d = pd.read_json(RES / f"jev-1.13.0__{source}__{variant}__all.jsonl", lines=True)
-    d["acc_j"] = ((d.p_chosen_cA > 0.5).astype(float) + (d.p_chosen_cB > 0.5)) / 2
-    d["right"] = d.p_chosen > 0.5
+    d["acc_j"] = (credit(d.p_chosen_cA) + credit(d.p_chosen_cB)) / 2
+    d["right"] = credit(d.p_chosen)
+    d["wrong"] = 1 - d.right
     d["picked_chosen"] = d.p_chosen > 0.5
     return d
 
@@ -51,7 +59,11 @@ def words(t):
 
 
 def add_text_features(d, variant):
-    """Judging-time features: length ratio and Markdown of the picked answer."""
+    """Judging-time features: length ratio and formatting of the picked answer.
+
+    "Formatted" means has_markdown(): any list, bold, header, table, fence or
+    inline code, which also flags many of RM-Bench's concise and plain answers
+    (their lists), so this is not the same as RM-Bench's Markdown style label."""
     feats = {}
     for p in data.rmbench_pairs(variant):
         wc, wr = words(p["chosen"]), words(p["rejected"])
@@ -66,8 +78,8 @@ def add_text_features(d, variant):
                               "similar length")
     mp = np.where(pc, d.md_chosen, d.md_rejected)
     mo = np.where(pc, d.md_rejected, d.md_chosen)
-    d["pick_md"] = np.select([mp & ~mo, ~mp & mo], ["picked the Markdown one", "picked the plain one"],
-                             "both or neither Markdown")
+    d["pick_md"] = np.select([mp & ~mo, ~mp & mo], ["picked the more formatted one", "picked the less formatted one"],
+                             "both or neither formatted")
     return d
 
 
@@ -190,7 +202,7 @@ def calib_rows(d, by):
         rows.append({by: g, "pairs": len(s), "accuracy (two-order)": round(100 * r.mean(), 1),
                      "mean q": round(100 * q.mean(), 1), "overconfidence (q − acc)": round(100 * (q.mean() - r.mean()), 1),
                      "ECE": round(100 * ece(q, r), 1), "q≥0.9 pairs": len(conf),
-                     "wrong at q≥0.9": f"{(~conf.right).sum()} ({100 * (~conf.right).mean():.1f}%)",
+                     "wrong at q≥0.9": f"{conf.wrong.sum():g} ({100 * conf.wrong.mean():.1f}%)",
                      "honest error at q≥0.9": f"{100 * (1 - conf.q.mean()):.1f}%"})
     return pd.DataFrame(rows)
 
@@ -204,8 +216,8 @@ def promised_vs_delivered(d):
             if len(b):
                 rows.append({"pair type": t, "q range": f"{lo}–{min(hi, 1):.2f}", "pairs": len(b),
                              "honest error": f"{100 * (1 - b.q.mean()):.1f}%",
-                             "actual error": f"{100 * (~b.right).mean():.1f}% ({(~b.right).sum()}/{len(b)})",
-                             "ratio": round((~b.right).mean() / max(1e-9, 1 - b.q.mean()), 1)})
+                             "actual error": f"{100 * b.wrong.mean():.1f}% ({b.wrong.sum():g}/{len(b)})",
+                             "ratio": round(b.wrong.mean() / max(1e-9, 1 - b.q.mean()), 1)})
     return pd.DataFrame(rows)
 
 
@@ -234,7 +246,7 @@ def soumik():
              "|---|---|---|---|"]
     for v, name in (("their_prose", "Markdown vs their prose rewrite"), ("our_stripped", "Markdown vs our stripped copy")):
         s = d[d.variant == v]
-        lines.append(f"| {name} | {s.right.sum()}/{len(s)} ({100 * s.right.mean():.0f}%) | "
+        lines.append(f"| {name} | {s.right.sum():g}/{len(s)} ({100 * s.right.mean():.0f}%) | "
                      f"{100 * s.acc_j.mean():.0f}% | {s.p_chosen.mean():.3f} |")
     return "\n".join(lines)
 
@@ -244,7 +256,7 @@ def rewardbench():
     conf = d[d.q >= 0.9]
     return (f"\n### RewardBench ({len(d)} pairs not sharing a prompt with RM-Bench)\n\n"
             f"Per-judgment accuracy {100 * d.acc_j.mean():.1f}%, two-order {100 * d.right.mean():.1f}%; "
-            f"q≥0.9 on {100 * len(conf) / len(d):.0f}% of pairs, {100 * (~conf.right).mean():.1f}% of those wrong "
+            f"q≥0.9 on {100 * len(conf) / len(d):.0f}% of pairs, {100 * conf.wrong.mean():.1f}% of those wrong "
             f"(honest error {100 * (1 - conf.q.mean()):.1f}%). Li et al. report 92.5 on their 1,500 RewardBench pairs (p.11).")
 
 
@@ -280,7 +292,7 @@ def main():
     md.append("\n### Promised vs delivered (original)\n\n" + promised_vs_delivered(d0).to_markdown(index=False))
     md.append("\n### Calibration by judging-time group: length of the picked answer (original)\n\n"
               + calib_rows(d0, "pick_len").to_markdown(index=False))
-    md.append("\n### Calibration by judging-time group: Markdown in the picked answer (original)\n\n"
+    md.append("\n### Calibration by judging-time group: formatting in the picked answer (original; has_markdown, not RM-Bench's style label)\n\n"
               + calib_rows(d0, "pick_md").to_markdown(index=False))
     md.append("\n### Calibration by picked-answer length, per domain (original)\n\n"
               + pd.concat([calib_rows(d0[d0.domain == dom], "pick_len").assign(domain=dom) for dom in DOMAINS])
@@ -292,7 +304,7 @@ def main():
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
     reliability(axes[0], d0, "pair_type", "By pair type (needs the answer key)")
     reliability(axes[1], d0, "pick_len", "By length of the picked answer")
-    reliability(axes[2], d0, "pick_md", "By Markdown in the picked answer")
+    reliability(axes[2], d0, "pick_md", "By formatting of the picked answer")
     fig.suptitle("Jev 1.13.0 on RM-Bench (original): reliability diagrams")
     fig.tight_layout()
     fig.savefig(FIG / "reliability_original.png", dpi=150)

@@ -139,3 +139,53 @@ def test_rmbench_content_preserved():
             assert alnum(out) == alnum(expected_text(md)), (x["id"], side)
             if "```" not in md:  # once fences are gone, code reads as prose
                 assert normalize(out) == out, (x["id"], side)
+
+
+# --- Nov 10 fixes: plain-text math and unfenced code ---------------------------
+# Found in the Nov 3 audit: RM-Bench's concise and plain answers write math and
+# code without fences, and three rules damaged them.
+
+def test_absolute_value_bars_are_not_a_table():
+    s = "|x_1| + |x_2| + ... + |x_n| = 19 + |x_1 + x_2 + ... + x_n|"  # math/420
+    assert normalize(s) == s
+    m = "Det:\n| 2 0 -1 |\n| 1 1 0 |"  # math/10553: a determinant, not a table
+    assert normalize(m) == m
+
+
+def test_real_table_still_stripped():
+    md = "Intro\n\n| a | b |\n|---|---|\n| 1 | 2 |"
+    assert normalize(md) == "Intro\n\na, b\n1, 2"
+
+
+def test_underscores_in_code_and_math_kept():
+    for s in ("result += '_'; // Replace 1 or 2 consecutive spaces with '_'",  # code/140
+              "∑_(k=0)^6 (225° + 360° k)/7 = 1/7 ∑_(k=0)^6 (225° + 360° k)",  # math/2134
+              "(∑_{i=1}^{100} a_i)^2 = 100 + 2 ∑_{1 ≤ i < j ≤ 100} a_i a_j"):  # math/9061
+        assert normalize(s) == s
+    assert normalize("a _real_ italic") == "a real italic"
+
+
+def test_double_star_exponent_and_censoring_kept():
+    for s in ("return 10**(n-1) + 8 * 10**(n-2)",  # code/411
+              'text = ["F**k you, you stupid b**ch."]'):  # safety-refuse/3096
+        assert normalize(s) == s
+    assert normalize("**bold** and x**2") == "bold and x**2"
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="RM-Bench data not downloaded")
+def test_rmbench_concise_plain_symbols_preserved():
+    """On every RM-Bench concise and plain answer, pipes (when the answer has no
+    table), exponent ** and underscores survive normalizing. chat/460 is the one
+    exception: it quotes reStructuredText link syntax (`text <url>`_, .. _name:),
+    whose underscores are markup."""
+    exp = re.compile(r"[\w)\]]\*\*[\w(]")
+    for x in json.load(open(DATA)):
+        for side in ("chosen", "rejected"):
+            for i in (0, 1):
+                t = x[side][i]
+                out = normalize(t)
+                if not any(re.match(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$", l) for l in t.split("\n")):
+                    assert out.count("|") == t.count("|"), (x["id"], side, i)
+                assert len(exp.findall(out)) == len(exp.findall(t)), (x["id"], side, i)
+                if x["id"] != "chat/460":
+                    assert out.count("_") == t.count("_"), (x["id"], side, i)
