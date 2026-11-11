@@ -34,5 +34,6 @@ Measured on the RTX 4070 Ti (Nov 7): ~9.4 GB for the model, peak 11.9 of 12.3 GB
 - `scripts/check_jev.py`: checks the key and the model pin (`--one-call` judges one pair).
 - `scripts/diagnose_jev.py`, `scripts/fixes_jev.py`: the diagnosis and the fixes analysis from the cached results (no API calls); `--judge kev-4b` for Kev-4B. Reports in `results/diagnosis/` and `results/fixes/`.
 - `scripts/fixes_controls.py`: checks on how to read the fixes results (accepted verdicts by domain, cross-fit CIs, a per-domain temperature baseline, a shuffled-group placebo, leave one domain out, RewardBench's length base rate). Writes `results/fixes/controls_*.md`.
+- `scripts/recheck_kev.py`: re-judges 20 cached Kev-4B pairs on the live server and compares them with the cache (same checkpoint on every run day?). Does not write to the cache.
 
 The cache is committed on purpose: it's the raw record of every judgment, so no paid call is ever repeated.
