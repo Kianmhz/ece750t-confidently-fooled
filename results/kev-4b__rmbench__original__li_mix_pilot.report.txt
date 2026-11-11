@@ -13,5 +13,5 @@ Style grid (rows = chosen style, cols = rejected style) vs Li Fig. 14:
 
 Two-order verdicts (P(chosen) averaged over the orders):
   hard   acc  61.3  ties 0  mean q 0.740  q>=0.9: 76/375 wrong (20.3%; Li 57/720 = 7.9%)  escalate@0.9 75%  AUROC 0.653 (Li 0.764)
-  normal acc  76.5  ties 2  mean q 0.737  q>=0.9: 6/402 wrong (1.5%; Li 25/839 = 3.0%)  escalate@0.9 73%  AUROC 0.792 (Li 0.839)
+  normal acc  76.5  ties 2  mean q 0.737  q>=0.9: 6/402 wrong (1.5%; Li 25/839 = 3.0%)  escalate@0.9 73%  AUROC 0.790 (Li 0.839)
   easy   acc  83.6  ties 0  mean q 0.778  q>=0.9: 4/530 wrong (0.8%; Li 14/909 = 1.5%)  escalate@0.9 65%  AUROC 0.839 (Li 0.87)
