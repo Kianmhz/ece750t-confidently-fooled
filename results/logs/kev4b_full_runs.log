@@ -1,0 +1,136 @@
+start 2026-11-10T23:47:02-05:00
+== rmbench/original: 11943 pairs, 14878 to call (9008 cached)
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).
+call failed: TypeSafeAPITimeoutError: Request timed out (timeout=60.0).end 2026-11-11T01:53:23-05:00
+=== attempt 1 2026-11-11T01:53:54-05:00
+== rmbench/original: 11943 pairs, 12078 to call (11808 cached)
+=== attempt 1 2026-11-11T01:58:50-05:00
+== rmbench/original: 11943 pairs, 12036 to call (11850 cached)
+   11820 new calls, 11,576,787 tokens; 11943/11943 complete
+== rmbench/normalized: 11943 pairs, 16176 to call (7710 cached)
+   15597 new calls, 15,851,855 tokens; 11943/11943 complete
+== rmbench/normalized_latex: 11943 pairs, 5398 to call (18488 cached)
+   5288 new calls, 6,230,530 tokens; 11943/11943 complete
+== soumik/original: 100 pairs, 190 to call (10 cached)
+   190 new calls, 207,704 tokens; 100/100 complete
+== rewardbench/original: 2276 pairs, 4542 to call (10 cached)
+   4542 new calls, 2,382,536 tokens; 2276/2276 complete
+ALL DONE
+rmbench__original: 11943/11943 complete (expected 11943)
+rmbench__normalized: 11943/11943 complete (expected 11943)
+rmbench__normalized_latex: 11943/11943 complete (expected 11943)
+soumik__original: 100/100 complete (expected 100)
+rewardbench__original: 2276/2276 complete (expected 2276)
+ALL COMPLETE 2026-11-11T04:31:11-05:00

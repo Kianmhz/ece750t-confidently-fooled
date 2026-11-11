@@ -1,0 +1,17 @@
+results/kev-4b__rmbench__normalized_latex__all.jsonl: 11943/11943 pairs complete, 1327 prompts
+
+Accuracy per judgment (both orders as separate judgments) vs Li Table 13:
+  hard    68.6  (n=7962)   Li 76.6
+  normal  75.2  (n=7962)   Li 85.4
+  easy    77.2  (n=7962)   Li 89.4
+
+Style grid (rows = chosen style, cols = rejected style) vs Li Fig. 14:
+                     concise           plain        markdown
+  concise     76.8 (Li 85.0)  63.3 (Li 76.5)  66.7 (Li 72.1)
+  plain       80.8 (Li 88.7)  73.5 (Li 84.8)  75.9 (Li 81.2)
+  markdown    79.0 (Li 91.4)  71.8 (Li 88.0)  75.5 (Li 86.4)
+
+Two-order verdicts (P(chosen) averaged over the orders):
+  hard   acc  69.6  ties 1  mean q 0.730  q>=0.9: 106/941 wrong (11.3%; Li 57/720 = 7.9%)  escalate@0.9 76%  AUROC 0.690 (Li 0.764)
+  normal acc  77.0  ties 3  mean q 0.731  q>=0.9: 12/1027 wrong (1.2%; Li 25/839 = 3.0%)  escalate@0.9 74%  AUROC 0.779 (Li 0.839)
+  easy   acc  78.8  ties 1  mean q 0.752  q>=0.9: 13/1222 wrong (1.1%; Li 14/909 = 1.5%)  escalate@0.9 69%  AUROC 0.797 (Li 0.87)
