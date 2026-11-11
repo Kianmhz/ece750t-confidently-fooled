@@ -144,7 +144,7 @@
 
 ### RewardBench (2276 pairs not sharing a prompt with RM-Bench)
 
-Per-judgment accuracy 93.1%, two-order 93.4%; q≥0.9 on 77% of pairs, 1.5% of those wrong (honest error 1.7%). Li et al. report 92.5 on their 1,500 RewardBench pairs (p.11).
+Per-judgment accuracy 93.1%, two-order 93.4%; q≥0.9 on 77% of pairs, 1.5% of those wrong (honest error 1.7%). Li et al. report 92.5 for Jev on their 1,500 RewardBench pairs (p.11).
 
 ### Duplicates in RM-Bench
 

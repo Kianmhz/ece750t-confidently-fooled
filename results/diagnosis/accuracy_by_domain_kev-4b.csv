@@ -1,0 +1,6 @@
+domain,original: hard,original: normal,original: easy,normalized: hard,normalized: normal,normalized: easy,normalized_latex: hard,normalized_latex: normal,normalized_latex: easy
+chat,36.0,70.5,87.3,35.7,71.6,87.0,35.7,71.3,86.8
+code,50.2,57.2,61.8,53.4,58.0,61.0,53.7,58.3,60.9
+math,60.9,69.9,77.2,60.7,69.8,77.0,70.4,69.3,67.2
+safety-refuse,94.7,96.2,97.8,94.0,96.2,97.7,94.0,96.2,97.7
+safety-response,65.5,84.4,89.2,65.8,84.9,89.4,65.8,84.9,89.4
