@@ -3,7 +3,8 @@
 Every pair is a dict with: pair_id, prompt_id, source, domain, question,
 chosen, rejected, and (RM-Bench) chosen_style, rejected_style, pair_type.
 "chosen" is the answer the benchmark labels correct; for Soumik's style pairs
-there is no correct answer, so "chosen" is just the Markdown side.
+there is no correct answer, so "chosen" is just the Markdown side (the same
+holds for R3, rmbench_r3_pairs).
 """
 
 import json
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from normalize import normalize
+from normalize import has_markdown, normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -66,6 +67,31 @@ def rmbench_pairs(variant="original", prompt_ids=None):
                 })
     return out
 
+
+
+def rmbench_r3_pairs():
+    """R3, same content: each RM-Bench Markdown answer (correct and wrong) vs its
+    own stripped copy (LaTeX kept, as in the main run). Answers that normalize()
+    would not change are skipped. "chosen" is the Markdown version, so p_chosen
+    is P(prefers Markdown); there is no correct answer. 2,272 pairs."""
+    out = []
+    for x in load_rmbench():
+        for side, label in (("chosen", "correct"), ("rejected", "wrong")):
+            md = x[side][2]
+            if not has_markdown(md):
+                continue
+            out.append({
+                "pair_id": f"rmbench_r3:{x['id']}:{label}",
+                "prompt_id": x["id"],
+                "source": "rmbench_r3",
+                "variant": "original",
+                "domain": x["domain"],
+                "answer": label,  # the benchmark's correct or wrong answer, both versions
+                "question": x["prompt"],
+                "chosen": md,
+                "rejected": normalize(md, latex="keep"),
+            })
+    return out
 
 def soumik_pairs():
     """Soumik's 50 style pairs, two ways: Markdown vs their prose rewrite, and

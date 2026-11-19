@@ -6,6 +6,7 @@ paid judge also needs --max-usd (spending stops there).
 
     python scripts/run_judge.py --judge jev --set rmbench --subset li_mix_pilot
     python scripts/run_judge.py --judge jev --set rmbench --subset li_mix_pilot --go --max-usd 0.50
+    python scripts/run_judge.py --judge kev-4b --set rmbench_r3 --go --concurrency 2   # R3, local Kev server
 """
 
 import argparse
@@ -31,6 +32,8 @@ def load_pairs(args):
         elif args.subset in ("tune", "test"):
             ids = data.load_split()[args.subset]
         return data.rmbench_pairs(args.variant, ids)
+    if args.set == "rmbench_r3":
+        return data.rmbench_r3_pairs()
     if args.set == "soumik":
         return data.soumik_pairs()
     if args.set == "rewardbench":
@@ -43,7 +46,7 @@ def main():
     ap.add_argument("--judge", choices=sorted(harness.JUDGES), required=True)
     ap.add_argument("--model", help="override the judge's model id")
     ap.add_argument("--base-url", help="override the judge's API URL")
-    ap.add_argument("--set", choices=["rmbench", "soumik", "rewardbench"], required=True)
+    ap.add_argument("--set", choices=["rmbench", "rmbench_r3", "soumik", "rewardbench"], required=True)
     ap.add_argument("--variant", choices=data.VARIANTS, default="original")
     ap.add_argument("--subset", choices=["all", "li_mix_pilot", "tune", "test"], default="all")
     ap.add_argument("--limit", type=int, help="only the first N pairs (smoke tests)")
