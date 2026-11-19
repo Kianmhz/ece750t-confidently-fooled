@@ -35,6 +35,7 @@ Measured on the RTX 4070 Ti (Nov 7): ~9.4 GB for the model, peak 11.9 of 12.3 GB
 - `scripts/diagnose_jev.py`, `scripts/fixes_jev.py`: the diagnosis and the fixes analysis from the cached results (no API calls); `--judge kev-4b` for Kev-4B. Reports in `results/diagnosis/` and `results/fixes/`.
 - `scripts/fixes_controls.py`: checks on how to read the fixes results (accepted verdicts by domain, cross-fit CIs, a per-domain temperature baseline, a shuffled-group placebo, leave one domain out, RewardBench's length base rate). Writes `results/fixes/controls_*.md`.
 - `scripts/audit_checks.py`: four checks from the Nov 10–11 audits (random tie-break control for the fixes, share of the gap closed by domain, formatted-group ECE over the 50 splits, near-identical prompts across the split). Writes `results/fixes/audit_checks_*.md`.
+- `scripts/r3_report.py`: R3, each RM-Bench Markdown answer vs its own stripped copy (`--set rmbench_r3` in `run_judge.py`, 2,272 pairs): how often the judge prefers the Markdown version when the content is the same. Analysis fixed before the run. Writes `results/diagnosis/r3_*.md`.
 - `scripts/recheck_kev.py`: re-judges 20 cached Kev-4B pairs on the live server and compares them with the cache (same checkpoint on every run day?). Does not write to the cache.
 
 The cache is committed on purpose: it's the raw record of every judgment, so no paid call is ever repeated.
