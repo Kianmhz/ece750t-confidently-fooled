@@ -1,0 +1,13 @@
+=== attempt 1 2026-11-18T19:35:48-05:00
+kev-4b (kev-latest) on rmbench_r3/original/all: 2272 pairs, 4544 calls, 0 cached, 4544 to call, ~6,137,851 input tokens, ~$0.00
+500/4544 calls, $0.000 spent
+1000/4544 calls, $0.000 spent
+1500/4544 calls, $0.000 spent
+2000/4544 calls, $0.000 spent
+2500/4544 calls, $0.000 spent
+3000/4544 calls, $0.000 spent
+3500/4544 calls, $0.000 spent
+4000/4544 calls, $0.000 spent
+4500/4544 calls, $0.000 spent
+4544 new calls, 5,455,433 tokens, $0.0000; 2272/2272 pairs complete -> results/kev-4b__rmbench_r3__original__all.jsonl
+R3 COMPLETE 2026-11-18T20:00:12-05:00
