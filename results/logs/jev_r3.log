@@ -1,0 +1,11 @@
+jev (jev-1.13.0) on rmbench_r3/original/all: 2272 pairs, 4544 calls, 0 cached, 4544 to call, ~6,137,851 input tokens, ~$0.26
+500/4544 calls, $0.027 spent
+1000/4544 calls, $0.060 spent
+1500/4544 calls, $0.094 spent
+2000/4544 calls, $0.133 spent
+2500/4544 calls, $0.173 spent
+3000/4544 calls, $0.209 spent
+3500/4544 calls, $0.234 spent
+4000/4544 calls, $0.258 spent
+4500/4544 calls, $0.284 spent
+4544 new calls, 6,812,418 tokens, $0.2861; 2272/2272 pairs complete -> results/jev-1.13.0__rmbench_r3__original__all.jsonl
