@@ -37,5 +37,6 @@ Measured on the RTX 4070 Ti (Nov 7): ~9.4 GB for the model, peak 11.9 of 12.3 GB
 - `scripts/audit_checks.py`: four checks from the Nov 10–11 audits (random tie-break control for the fixes, share of the gap closed by domain, formatted-group ECE over the 50 splits, near-identical prompts across the split). Writes `results/fixes/audit_checks_*.md`.
 - `scripts/r3_report.py`: R3, each RM-Bench Markdown answer vs its own stripped copy (`--set rmbench_r3` in `run_judge.py`, 2,272 pairs): how often the judge prefers the Markdown version when the content is the same. Analysis fixed before the run. Writes `results/diagnosis/r3_*.md`.
 - `scripts/recheck_kev.py`: re-judges 20 cached Kev-4B pairs on the live server and compares them with the cache (same checkpoint on every run day?). Does not write to the cache.
+- `scripts/repeat_check.py`: repeated identical requests in the cache (call-to-call non-determinism of Jev and Kev-4B). Writes `results/diagnosis/repeat_check.md`.
 
 The cache is committed on purpose: it's the raw record of every judgment, so no paid call is ever repeated.
